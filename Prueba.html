@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Programming (XP) para Exposición</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefefe;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .nav-link:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .slide {
+            display: none;
+            min-height: calc(100vh - 88px); /* Full screen height minus header */
+            padding-top: 20px;
+            padding-bottom: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .floating-nav {
+            position: sticky;
+            top: 20px;
+            z-index: 30;
+        }
+        
+        .floating-nav .nav-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+        
+        .value-card {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            border-radius: 8px;
+        }
+        
+        .value-card p {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white/20 p-2 rounded-lg">
+                    <i class="fas fa-code text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">Extreme Programming (XP)</h1>
+            </div>
+            <div id="nav-links" class="flex flex-wrap justify-center space-x-2 md:space-x-4 mt-4 md:mt-0">
+                <a href="#slide1" class="nav-link flex items-center active" data-slide="slide1">
+                    <i class="fas fa-home mr-2"></i> Introducción
+                </a>
+                <a href="#slide2" class="nav-link flex items-center" data-slide="slide2">
+                    <i class="fas fa-star mr-2"></i> Valores y Principios
+                </a>
+                <a href="#slide3" class="nav-link flex items-center" data-slide="slide3">
+                    <i class="fas fa-tasks mr-2"></i> 12 Prácticas Clave
+                </a>
+                <a href="#slide4" class="nav-link flex items-center" data-slide="slide4">
+                    <i class="fas fa-cogs mr-2"></i> Ciclo de Vida
+                </a>
+                <a href="#slide5" class="nav-link flex items-center" data-slide="slide5">
+                    <i class="fas fa-users mr-2"></i> Roles y Equipo
+                </a>
+                <a href="#slide6" class="nav-link flex items-center" data-slide="slide6">
+                    <i class="fas fa-balance-scale mr-2"></i> Pros y Contras
+                </a>
+                <a href="#slide7" class="nav-link flex items-center" data-slide="slide7">
+                    <i class="fas fa-book mr-2"></i> Mitos y Realidades
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Slides Container -->
+    <main id="slides-container" class="container mx-auto px-6 pb-16">
+
+        <!-- Slide 1: Introducción -->
+        <section id="slide1" class="slide active">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Extreme Programming (XP)</h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto text-gray-600">Una Metodología Ágil para el Desarrollo de Software de Calidad</p>
+                
+                <div class="mt-8 text-left max-w-4xl mx-auto">
+                    <p class="mb-4 text-lg"><strong>Extreme Programming (XP)</strong> es una de las metodologías ágiles más conocidas y utilizadas. Creada por Kent Beck en la década de 1990, su objetivo principal es mejorar la calidad del software y la capacidad de un equipo para responder a los cambios en los requisitos del cliente. XP es especialmente útil en entornos donde los requisitos del software cambian rápidamente o no se conocen por completo al inicio del proyecto.</p>
+                    <div class="my-6">
+                        
+                    </div>
+                    <p class="mb-4 text-lg">XP se enfoca en la **simplicidad, la comunicación, la retroalimentación, el coraje y el respeto**. A través de estas prácticas, la metodología busca que los desarrolladores produzcan software de alta calidad de forma constante y sostenible, evitando el agotamiento y la deuda técnica. A diferencia de otras metodologías, XP es prescriptiva, lo que significa que proporciona un conjunto de 12 prácticas muy específicas que guían al equipo en su trabajo diario, fomentando la disciplina y la mejora continua.</p>
+                    <p class="mb-4 text-lg">Su nombre, "Extreme Programming", proviene de la idea de llevar las prácticas de desarrollo tradicionales a un nivel "extremo". Por ejemplo, si las pruebas son buenas, hagamos pruebas todo el tiempo (TDD). Si la comunicación es importante, que el cliente esté siempre con el equipo (Cliente On-Site).</p>
+                </div>
+                
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stat-card">
+                        <div class="stat-number">1996</div>
+                        <div class="text-gray-600">Año de creación</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Kent Beck</div>
+                        <div class="text-gray-600">Creador principal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="text-gray-600">Prácticas clave</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Valores y Principios -->
+        <section id="slide2" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">Los Pilares de XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">XP se basa en cinco valores y una serie de principios que guían su filosofía.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-6 bg-blue-50 rounded-lg shadow-md value-card">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-comments text-4xl text-blue-600"></i>
+                            <h3 class="text-2xl font-bold text-blue-800">Comunicación</h3>
+                        </div>
+                        <p class="text-gray-700">La comunicación cara a cara es el método más efectivo para evitar malentendidos. Se fomenta la interacción constante entre clientes y desarrolladores.</p>
+                    </div>
+                    <div class="p-6 bg-green-50 rounded-lg shadow-md value-card">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-cogs text-4xl text-green-600"></i>
+                            <h3 class="text-2xl font-bold text-green-800">Simplicidad</h3>
+                        </div>
+                        <p class="text-gray-700">Hacer siempre la cosa más simple que pueda funcionar. Se enfoca en resolver el problema actual sin anticipar complejidades futuras, reduciendo la deuda técnica.</p>
+                    </div>
+                    <div class="p-6 bg-yellow-50 rounded-lg shadow-md value-card">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-sync-alt text-4xl text-yellow-600"></i>
+                            <h3 class="text-2xl font-bold text-yellow-800">Retroalimentación</h3>
+                        </div>
+                        <p class="text-gray-700">Obtener feedback temprano y frecuente del cliente y del código (mediante pruebas). Esto permite corregir el rumbo rápidamente y garantiza que el producto evolucione en la dirección correcta.</p>
+                    </div>
+                    <div class="p-6 bg-red-50 rounded-lg shadow-md value-card">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-shield-alt text-4xl text-red-600"></i>
+                            <h3 class="text-2xl font-bold text-red-800">Coraje</h3>
+                        </div>
+                        <p class="text-gray-700">Tener el valor de tomar decisiones difíciles como refactorizar código, descartar soluciones ineficientes o admitir cuando algo no funciona. Es la base para la mejora continua.</p>
+                    </div>
+                    <div class="p-6 bg-purple-50 rounded-lg shadow-md value-card">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-handshake text-4xl text-purple-600"></i>
+                            <h3 class="text-2xl font-bold text-purple-800">Respeto</h3>
+                        </div>
+                        <p class="text-gray-700">El respeto mutuo entre todos los miembros del equipo y con el cliente es la base para que el resto de los valores y prácticas funcionen. Fomenta un ambiente de confianza.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: 12 Prácticas Clave -->
+        <section id="slide3" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">Las 12 Prácticas de XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">Estas prácticas se dividen en cuatro categorías: Planificación, Gestión, Diseño y Programación.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Cards for each practice -->
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-blue-100 text-blue-600 mx-auto"><i class="fas fa-user-friends"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Programación en Pareja</h4>
+                        <p class="text-gray-600 text-sm">Dos desarrolladores trabajan juntos en la misma máquina. Mejora el diseño y reduce errores.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-green-100 text-green-600 mx-auto"><i class="fas fa-flask"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Desarrollo Guiado por Pruebas (TDD)</h4>
+                        <p class="text-gray-600 text-sm">Escribir la prueba antes de escribir el código. Asegura la calidad y un código robusto.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-yellow-100 text-yellow-600 mx-auto"><i class="fas fa-sync"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Integración Continua</h4>
+                        <p class="text-gray-600 text-sm">El equipo integra y prueba el código varias veces al día. Detecta problemas de forma temprana.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-red-100 text-red-600 mx-auto"><i class="fas fa-redo"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Refactorización</h4>
+                        <p class="text-gray-600 text-sm">Mejorar el diseño interno del código sin cambiar su comportamiento. Se realiza de forma continua.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-purple-100 text-purple-600 mx-auto"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Cliente On-Site</h4>
+                        <p class="text-gray-600 text-sm">El cliente está disponible para el equipo. Responde preguntas y prioriza historias de usuario.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-orange-100 text-orange-600 mx-auto"><i class="fas fa-scroll"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Historias de Usuario</h4>
+                        <p class="text-gray-600 text-sm">Los requisitos se escriben como historias cortas desde la perspectiva del cliente.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-gray-100 text-gray-600 mx-auto"><i class="fas fa-shipping-fast"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Lanzamientos Pequeños</h4>
+                        <p class="text-gray-600 text-sm">Se entrega una versión funcional del software cada 1-2 meses. El cliente ve el progreso real.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-teal-100 text-teal-600 mx-auto"><i class="fas fa-puzzle-piece"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Metáfora del Sistema</h4>
+                        <p class="text-gray-600 text-sm">Una historia simple para que el equipo entienda la funcionalidad del sistema completo.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-indigo-100 text-indigo-600 mx-auto"><i class="fas fa-file-code"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Estándar de Codificación</h4>
+                        <p class="text-gray-600 text-sm">El equipo sigue un estilo de código consistente. Facilita la propiedad colectiva.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-pink-100 text-pink-600 mx-auto"><i class="fas fa-users-cog"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Propiedad Colectiva</h4>
+                        <p class="text-gray-600 text-sm">Cualquier desarrollador puede modificar cualquier parte del código. Elimina silos de conocimiento.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-lime-100 text-lime-600 mx-auto"><i class="fas fa-history"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Ritmo Sostenible</h4>
+                        <p class="text-gray-600 text-sm">No se deben realizar horas extras. El equipo debe mantener un ritmo de trabajo consistente para evitar el agotamiento.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-fuchsia-100 text-fuchsia-600 mx-auto"><i class="fas fa-plane-departure"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Diseño Simple</h4>
+                        <p class="text-gray-600 text-sm">Se enfoca en un diseño minimalista que evoluciona a medida que se agregan nuevas funcionalidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Ciclo de Vida -->
+        <section id="slide4" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">El Ciclo de Vida de un Proyecto XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">El proceso de XP se basa en un ciclo iterativo y en constantes revisiones.</p>
+                <div class="my-6">
+                    
+                </div>
+            </div>
+            
+            <div class="relative w-full max-w-5xl mx-auto">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h5 class="font-bold text-xl text-blue-600 mb-2">1. Fase de Exploración</h5>
+                        <p class="text-gray-700">Se crea un primer borrador de las historias de usuario y se establece la "metáfora" del sistema. Se realiza un prototipo inicial (Spike Solution) para probar la viabilidad técnica y se estiman los costes iniciales.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5 class="font-bold text-xl text-green-600 mb-2">2. Fase de Planificación de la Liberación</h5>
+                        <p class="text-gray-700">El cliente y los desarrolladores priorizan las historias de usuario. Se agrupan en releases (versiones) que se entregarán al cliente cada 1 o 2 meses. Se planifica la "velocidad" del equipo para estimar qué se puede lograr.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5 class="font-bold text-xl text-yellow-600 mb-2">3. Fase de Iteración (Sprints)</h5>
+                        <p class="text-gray-700">Esta es la fase más importante. En ciclos de 1 a 3 semanas, el equipo:
+                            <ul class="list-disc pl-5 mt-2">
+                                <li><strong>Planifica la Iteración:</strong> El equipo decide qué historias de usuario implementará en el ciclo actual.</li>
+                                <li><strong>Desarrollo y Pruebas:</strong> Se aplica TDD (Desarrollo Guiado por Pruebas), Programación en Pareja, Refactorización e Integración Continua.</li>
+                                <li><strong>Stand-up Diario:</strong> Reunión corta para sincronizar el equipo.</li>
+                                <li><strong>Reunión del Cliente:</strong> Al final de la iteración, el cliente valida el trabajo.</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5 class="font-bold text-xl text-red-600 mb-2">4. Fase de Producción</h5>
+                        <p class="text-gray-700">El software se entrega al cliente, quien lo pone en uso. El equipo ofrece soporte y monitorea el rendimiento. La retroalimentación de la producción alimenta nuevas historias de usuario para el siguiente ciclo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Roles y Equipo -->
+        <section id="slide5" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">El Equipo de XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">XP define roles clave para el éxito del proyecto, pero prioriza un equipo plano y colaborativo.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-blue-100 text-blue-600 mx-auto"><i class="fas fa-users-cog"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Programadores</h4>
+                        <ul class="list-disc text-gray-700 pl-5 text-left">
+                            <li>El núcleo del equipo.</li>
+                            <li>Escriben código y pruebas unitarias.</li>
+                            <li>Trabajan en parejas.</li>
+                            <li>Responsabilidad colectiva del código.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-green-100 text-green-600 mx-auto"><i class="fas fa-user-tie"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Cliente</h4>
+                        <ul class="list-disc text-gray-700 pl-5 text-left">
+                            <li>Define los requisitos (historias de usuario).</li>
+                            <li>Prioriza el trabajo del equipo.</li>
+                            <li>Debe estar disponible para consultas y validación.</li>
+                            <li>Parte esencial del equipo.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-yellow-100 text-yellow-600 mx-auto"><i class="fas fa-lightbulb"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Coach</h4>
+                        <ul class="list-disc text-gray-700 pl-5 text-left">
+                            <li>Guía y mentor del equipo.</li>
+                            <li>Ayuda a aplicar las prácticas de XP.</li>
+                            <li>No es un jefe, es un facilitador.</li>
+                            <li>Identifica problemas y sugiere soluciones.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-red-100 text-red-600 mx-auto"><i class="fas fa-chart-line"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Tracker</h4>
+                        <ul class="list-disc text-gray-700 pl-5 text-left">
+                            <li>Monitorea el progreso y la velocidad del equipo.</li>
+                            <li>Ayuda a detectar desviaciones en el plan.</li>
+                            <li>Proporciona datos para la toma de decisiones.</li>
+                            <li>Puede ser un programador que asume esta tarea.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-md card-hover">
+                        <div class="icon-circle bg-purple-100 text-purple-600 mx-auto"><i class="fas fa-check-double"></i></div>
+                        <h4 class="font-bold text-xl text-center mb-2">Tester</h4>
+                        <ul class="list-disc text-gray-700 pl-5 text-left">
+                            <li>Trabaja con el cliente para definir las pruebas de aceptación.</li>
+                            <li>Verifica que el software cumpla con los requisitos.</li>
+                            <li>Automatiza las pruebas de aceptación.</li>
+                            <li>Asegura la calidad del producto final.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 6: Pros y Contras -->
+        <section id="slide6" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">Pros y Contras de XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">Como cualquier metodología, XP tiene sus ventajas y desventajas que debemos considerar.</p>
+                
+                <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg practice-card">
+                        <h4 class="text-2xl font-bold text-green-700 mb-4 text-left">Ventajas 🚀</h4>
+                        <ul class="space-y-2 text-green-800 text-left list-disc pl-5">
+                            <li>Alta adaptabilidad a cambios de requisitos, ideal para proyectos dinámicos.</li>
+                            <li>Mayor calidad de código debido a prácticas como TDD y Programación en Pareja.</li>
+                            <li>Retroalimentación temprana y frecuente del cliente, minimizando riesgos.</li>
+                            <li>Ambiente de trabajo colaborativo y motivador.</li>
+                            <li>Mejora continua del proceso y del producto.</li>
+                            <li>Los errores se detectan y corrigen más rápido.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg practice-card">
+                        <h4 class="text-2xl font-bold text-red-700 mb-4 text-left">Desventajas o Retos ⚡</h4>
+                        <ul class="space-y-2 text-red-800 text-left list-disc pl-5">
+                            <li>Requiere gran disciplina y compromiso del equipo.</li>
+                            <li>No es ideal para equipos grandes o distribuidos geográficamente.</li>
+                            <li>La participación activa del cliente (on-site) es un reto logístico.</li>
+                            <li>Puede ser visto como "caótico" por organizaciones tradicionales.</li>
+                            <li>Requiere programadores experimentados con mentalidad de aprendizaje continuo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 7: Mitos y Realidades -->
+        <section id="slide7" class="slide">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">Mitos y Realidades de XP</h2>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-600 mb-8">Aclaremos algunas de las ideas erróneas más comunes sobre Extreme Programming.</p>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="font-bold text-2xl text-blue-600 mb-2">Mito: XP no tiene planificación.</h4>
+                        <p class="text-gray-700"><strong>Realidad:</strong> XP tiene una planificación intensiva y continua, pero se adapta rápidamente. La planificación no se hace al inicio para todo el proyecto, sino en ciclos cortos y frecuentes. </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="font-bold text-2xl text-blue-600 mb-2">Mito: La programación en pareja es ineficiente.</h4>
+                        <p class="text-gray-700"><strong>Realidad:</strong> Aunque al principio puede parecer más lento, reduce drásticamente los errores, mejora el diseño y distribuye el conocimiento. La calidad y la velocidad a largo plazo superan el costo inicial.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="font-bold text-2xl text-blue-600 mb-2">Mito: XP es solo para proyectos pequeños.</h4>
+                        <p class="text-gray-700"><strong>Realidad:</strong> Aunque es ideal para proyectos pequeños, XP se puede escalar a proyectos grandes si el equipo se divide en sub-equipos de 10-12 personas y se sincronizan regularmente. </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('#nav-links .nav-link');
+            const slides = document.querySelectorAll('#slides-container .slide');
+
+            function showSlide(slideId) {
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                const activeSlide = document.getElementById(slideId);
+                if (activeSlide) {
+                    activeSlide.classList.add('active');
+                    window.location.hash = slideId;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const slideId = link.getAttribute('data-slide');
+                    showSlide(slideId);
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Handle initial load based on URL hash
+            const initialSlide = window.location.hash.substring(1) || 'slide1';
+            showSlide(initialSlide);
+            const activeNavLink = document.querySelector(`.nav-link[data-slide="${initialSlide}"]`);
+            if (activeNavLink) {
+                activeNavLink.classList.add('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
